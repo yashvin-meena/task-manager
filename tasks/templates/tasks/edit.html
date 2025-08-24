@@ -1,0 +1,33 @@
+{% extends "tasks/base.html" %}
+
+{% block content %}
+<div class="row">
+     <div class="col-12">
+        <a href="{% url 'list' %}" class="btn btn-outline-secondary mb-3">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+    </div>
+    <div class="col-md-6 offset-md-3">
+        <div class="card mt-5 shadow-sm">
+            <div class="card-header text-dark text-center" style="background-color: rgb(250, 213, 134);">
+                <h4>Edit Task - {{ task.title }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %},
+                    {% for field in form %}
+                    <div class="mb-3">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="text-danger small mt-1">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <input type="submit" value="Update Task" class="btn w-100 mt-3" style="background-color: rgb(250, 213, 134);">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
